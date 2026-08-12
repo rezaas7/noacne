@@ -389,7 +389,7 @@ fieldset{display:none}
     <div class="halo"><span class="logo-txt">NO ACNE</span></div>
     <div class="cap">✨ کاتالوگ مراقبت از پوست ✨</div>
     <h1>محصولات تخصصی آکنه</h1>
-    <div class="sub">پوستی شفاف، سبک و بی‌دغدغه با محصولات حرفه‌ای نوآ۱ — فرمولاسیون تخصصی برای هر پوست</div>
+    <div class="sub">پوستی شفاف، سبک و بی‌دغدغه با محصولات حرفه‌ای نوآکنه — فرمولاسیون تخصصی برای هر پوست</div>
     <div class="chev">⌄</div>
   </header>
 
@@ -471,7 +471,7 @@ fieldset{display:none}
 
 <script>
 /* ═══════════════════════════════════════════════════════
-   ۱) 🔧 تنظمات محصولات و قیمت‌ها — فقط همین بخش را ویرایش کن
+   ۱) 🔧 تنظمات محصولات و قیمت‌ها
    ═══════════════════════════════════════════════════════ */
 const PRODUCTS = [
 
@@ -480,27 +480,51 @@ const PRODUCTS = [
     img: '1.png',
     name: 'صابون‌ها',
     variants: [
-      { name: 'صابون سالیسیلیک اسید', price: 4000000 },
-      { name: 'صابون هیبرید',         price: 4000000 },
-      { name: 'صابون تی‌سی‌سی (TCC)',  price: 4000000 },
-      { name: 'صابون تی‌تری',         price: 4000000 },
-      { name: 'صابون گوگرد',          price: 4000000 },
+      { name: 'صابون سالیسیلیک اسید', price: 3450000 },
+      { name: 'صابون هیبرید',         price: 3800000 },
+      { name: 'صابون تی‌سی‌سی (TCC)',  price: 3550000 },
+      { name: 'صابون تی‌تری',         price: 3650000 },
+      { name: 'صابون گوگرد',          price: 3150000 },
     ],
   },
 
   // ─── محصولات تک‌مدلی ───
-  { img: '2.png',  name: 'سرم سالیسیلیک اسید', price: 6200000 },
-  { img: '3.png',  name: 'سرم نیاسینامید',     price: 6500000 },
-  { img: '4.png',  name: 'فوم تخصصی',           price: 5900000 },
-  { img: '5.png',  name: 'فوم زردچوبه',         price: 5700000 },
-  { img: '6.png',  name: 'فوم درخت چای',        price: 6000000 },
-  { img: '7.png',  name: 'فوم ویتامین سی',      price: 6300000 },
-  { img: '8.png',  name: 'میسلار واتر',         price: 6800000 },
-  { img: '9.png',  name: 'اسپری ضد جوش بدن',    price: 6100000 },
-  { img: '10.png', name: 'کرم ضد جوش آکنه اتک', price: 6900000 },
-  { img: '11.png', name: 'ضد جوش اورژانسی',     price: 6400000 },
-  { img: '12.png', name: 'ژل اسکراب',           price: 5800000 },
-  { img: '13.png', name: 'آبرسان',              price: 6600000 },
+  { img: '2.png',  name: 'سرم سالیسیلیک اسید', price: 9400000 },
+  { img: '3.png',  name: 'سرم نیاسینامید',     price: 10600000 },
+  { img: '4.png',  name: 'فوم تخصصی',           price: 5200000 },
+
+  // ─── فوم‌ها (انتخابی) ───
+  {
+    img: '5.png',
+    name: 'فوم زردچوبه',
+    variants: [
+      { name: 'ساده', price: 4750000 },
+      { name: 'براش‌دار', price: 6000000 },
+    ],
+  },
+  {
+    img: '6.png',
+    name: 'فوم درخت چای',
+    variants: [
+      { name: 'ساده', price: 4600000 },
+      { name: 'براش‌دار', price: 5800000 },
+    ],
+  },
+  {
+    img: '7.png',
+    name: 'فوم ویتامین سی',
+    variants: [
+      { name: 'ساده', price: 4500000 },
+      { name: 'براش‌دار', price: 5750000 },
+    ],
+  },
+
+  { img: '8.png',  name: 'میسلار واتر',         price: 4850000 },
+  { img: '9.png',  name: 'اسپری ضد جوش بدن',    price: 6350000 },
+  { img: '10.png', name: 'کرم ضد جوش آکنه اتک', price: 6150000 },
+  { img: '11.png', name: 'ضد جوش اورژانسی',     price: 4850000 },
+  { img: '12.png', name: 'ژل اسکراب',           price: 6100000 },
+  { img: '13.png', name: 'آبرسان',              price: 5400000 },
 
   // ─── بی‌بی کرم (۲ مدل) ───
   {
@@ -518,7 +542,7 @@ const PRODUCTS = [
    ═══════════════════════════════════════════════════════ */
 const STORE_KEY = 'noacne-catalog';
 
-// با این دستور، هر بار رفرش شود سبد پاک می‌شود
+// نکته: اگر می‌خواهید با هر بار رفرش سبد پاک نشود، خط پایین را کامنت کنید.
 localStorage.removeItem(STORE_KEY);
 
 let cart = {};
@@ -539,7 +563,7 @@ function minPrice(p){
 }
 
 /* ═══════════════════════════════════════════════════════
-   ۳) تغییر تعداد — بدون ریلود، فقط همان کارت آپدیت می‌شود
+   ۳) تغییر تعداد
    ═══════════════════════════════════════════════════════ */
 function change(pi, vi, d){
   const k = ck(pi, vi);
@@ -547,10 +571,10 @@ function change(pi, vi, d){
   const newVal = oldVal + d;
   if(newVal <= 0){ delete cart[k]; } else { cart[k] = newVal; }
   saveCart();
-  updateProductCard(pi);              // فقط همین کارت
-  renderCartbar();                    // و نوار پایین
+  updateProductCard(pi);              
+  renderCartbar();                    
   if(document.getElementById('vModal').classList.contains('show'))
-    renderVariantModal();             // اگر مودال باز است فقط مدل‌ها
+    renderVariantModal();             
 }
 
 function increase(pi){
@@ -597,7 +621,7 @@ function renderGrid(){
 
     const card = document.createElement('article');
     card.className = 'card';
-    card.dataset.productIndex = pi;      // ← برای آپدیت بدون ریلود
+    card.dataset.productIndex = pi;      
     card.style.animationDelay = (shown % 10) * 0.05 + 's';
 
     const actionsHTML = qt > 0
@@ -632,7 +656,6 @@ function renderGrid(){
   document.getElementById('count').textContent = faNum(shown) + ' محصول';
 }
 
-/* فقط عدد و دکمه‌های یک کارت را آپدیت کن */
 function updateProductCard(pi){
   const card = document.querySelector(`[data-product-index="${pi}"]`);
   if(!card) return;
@@ -705,7 +728,7 @@ function renderVariantModal(){
 function closeVariantModal(){ document.getElementById('vModal').classList.remove('show'); }
 
 /* ═══════════════════════════════════════════════════════
-   ۷) خلاصه سفارش و چاپ
+   ۷) خلاصه سفارش
    ═══════════════════════════════════════════════════════ */
 function openOrder(){
   const d = new Date().toLocaleDateString('fa-IR', { year:'numeric', month:'long', day:'numeric' });
@@ -748,7 +771,7 @@ function openLightbox(pi){
 function closeLightbox(){ document.getElementById('lightbox').classList.remove('show'); }
 
 /* ═══════════════════════════════════════════════════════
-   ۹) ذرات معلق پس‌زمینه
+   ۹) ذرات معلق
    ═══════════════════════════════════════════════════════ */
 (function(){
   const box = document.getElementById('particles');
@@ -767,7 +790,7 @@ function closeLightbox(){ document.getElementById('lightbox').classList.remove('
 })();
 
 /* ═══════════════════════════════════════════════════════
-   ۱۰) رویدادهای سراسری
+   ۱۰) رویدادها
    ═══════════════════════════════════════════════════════ */
 document.getElementById('lightbox').addEventListener('click', e => {
   if(e.target === document.getElementById('lightbox')) closeLightbox();
@@ -777,7 +800,6 @@ document.addEventListener('keydown', e => {
 });
 document.getElementById('search').addEventListener('input', renderGrid);
 
-/* اجرای اولیه */
 renderAll();
 </script>
 </body>
